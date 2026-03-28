@@ -1,0 +1,31 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+    volumes:
+      - ./workflows:/app/workflows
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+  mailhog:
+    image: mailhog/mailhog
+    profiles:
+      - dev
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  redis-data:

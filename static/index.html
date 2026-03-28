@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automation Engine - Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <svg class="logo" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+            </svg>
+            <h1>Automation Engine</h1>
+        </div>
+        <div class="header-right">
+            <div class="auto-refresh">
+                <label class="toggle-label">
+                    <input type="checkbox" id="autoRefreshToggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="toggle-text">Auto-refresh</span>
+            </div>
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-dot connected"></span>
+                <span class="status-text">Connected</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab active" data-tab="workflows">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            Workflows
+        </button>
+        <button class="tab" data-tab="executions">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Executions
+        </button>
+        <button class="tab" data-tab="settings">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            Settings
+        </button>
+    </nav>
+
+    <main class="content">
+        <!-- Workflows Tab -->
+        <section class="tab-content active" id="tab-workflows">
+            <div class="section-header">
+                <h2>Workflows</h2>
+                <span class="badge count" id="workflowCount">0</span>
+            </div>
+            <div class="workflows-grid" id="workflowsGrid">
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Loading workflows...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Executions Tab -->
+        <section class="tab-content" id="tab-executions">
+            <div class="section-header">
+                <h2>Executions</h2>
+                <span class="badge count" id="executionCount">0</span>
+            </div>
+            <div class="executions-table-wrap" id="executionsTableWrap">
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Loading executions...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Tab -->
+        <section class="tab-content" id="tab-settings">
+            <div class="section-header">
+                <h2>Settings</h2>
+            </div>
+            <div class="settings-panel">
+                <div class="settings-group">
+                    <h3>General</h3>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">Refresh Interval</span>
+                            <span class="setting-description">How often to poll for updates (in seconds)</span>
+                        </div>
+                        <input type="number" class="setting-input" value="5" min="1" max="60" id="refreshInterval">
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">Max Execution History</span>
+                            <span class="setting-description">Number of recent executions to display</span>
+                        </div>
+                        <input type="number" class="setting-input" value="50" min="10" max="500" id="maxExecutions">
+                    </div>
+                </div>
+                <div class="settings-group">
+                    <h3>Notifications</h3>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">Browser Notifications</span>
+                            <span class="setting-description">Show desktop notifications for failed workflows</span>
+                        </div>
+                        <label class="toggle-label">
+                            <input type="checkbox" id="browserNotifications">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="settings-group">
+                    <h3>API</h3>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">Engine Endpoint</span>
+                            <span class="setting-description">Base URL for the automation engine API</span>
+                        </div>
+                        <input type="text" class="setting-input wide" value="http://localhost:8000" id="apiEndpoint" readonly>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
